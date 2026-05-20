@@ -1,9 +1,13 @@
-import { Info, ShieldAlert, TriangleAlert } from "lucide-react";
+import { Check, Info, ShieldAlert, ShieldCheck, TriangleAlert } from "lucide-react";
+import { Link } from "react-router-dom";
 import type { Alert, AlertSeverity } from "../types";
 import { formatAgo, severityMeta } from "../ui";
+import { useStore } from "../store";
+import EmptyState from "./EmptyState";
 
 interface AlertsPanelProps {
   alerts: Alert[];
+  limit?: number;
 }
 
 const severityIcon: Record<AlertSeverity, typeof Info> = {
@@ -12,7 +16,10 @@ const severityIcon: Record<AlertSeverity, typeof Info> = {
   info: Info,
 };
 
-export default function AlertsPanel({ alerts }: AlertsPanelProps) {
+// Kompaktný panel aktívnych alertov pre Prehľad — s rýchlym kvitovaním.
+export default function AlertsPanel({ alerts, limit = 5 }: AlertsPanelProps) {
+  const acknowledge = useStore((s) => s.acknowledgeAlert);
+  const shown = alerts.slice(0, limit);
   const criticalCount = alerts.filter((a) => a.severity === "critical").length;
 
   return (
@@ -24,27 +31,33 @@ export default function AlertsPanel({ alerts }: AlertsPanelProps) {
             {criticalCount} kritické
           </span>
         )}
-        <button className="ml-auto text-xs font-medium text-teal-600 hover:text-teal-700">
+        <Link
+          to="/alerts"
+          className="ml-auto text-xs font-medium text-teal-600 hover:text-teal-700"
+        >
           Všetky
-        </button>
+        </Link>
       </div>
 
-      <div className="flex flex-col divide-y divide-slate-50 overflow-y-auto">
-        {alerts.map((a) => {
+      <div className="flex flex-1 flex-col divide-y divide-slate-50">
+        {shown.map((a) => {
           const meta = severityMeta[a.severity];
           const Icon = severityIcon[a.severity];
           return (
-            <div key={a.id} className="flex gap-3 px-4 py-3">
+            <div key={a.id} className="group flex gap-3 px-4 py-3">
               <div
                 className={`mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg border ${meta.bg} ${meta.border}`}
               >
                 <Icon className={`h-4 w-4 ${meta.text}`} strokeWidth={2.2} />
               </div>
-              <div className="min-w-0">
+              <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                  <span className="truncate text-sm font-medium text-slate-800">
+                  <Link
+                    to={`/devices/${a.deviceId}`}
+                    className="truncate text-sm font-medium text-slate-800 hover:text-teal-700"
+                  >
                     {a.deviceName}
-                  </span>
+                  </Link>
                   <span className="shrink-0 text-[11px] text-slate-400">
                     {formatAgo(a.minutesAgo)}
                   </span>
@@ -52,17 +65,26 @@ export default function AlertsPanel({ alerts }: AlertsPanelProps) {
                 <p className="mt-0.5 text-xs leading-relaxed text-slate-500">
                   {a.message}
                 </p>
-                <span className="mt-1 inline-block text-[11px] text-slate-400">
-                  {a.site}
-                </span>
+                <div className="mt-1.5 flex items-center gap-2">
+                  <span className="text-[11px] text-slate-400">{a.site}</span>
+                  <button
+                    onClick={() => acknowledge(a.id)}
+                    className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-600 hover:bg-emerald-50 hover:text-emerald-700"
+                  >
+                    <Check className="h-3 w-3" />
+                    Vyriešiť
+                  </button>
+                </div>
               </div>
             </div>
           );
         })}
-        {alerts.length === 0 && (
-          <div className="px-4 py-10 text-center text-sm text-slate-400">
-            Žiadne aktívne alerty pre toto pracovisko.
-          </div>
+        {shown.length === 0 && (
+          <EmptyState
+            icon={ShieldCheck}
+            title="Žiadne aktívne alerty"
+            hint="Fleet je momentálne bez otvorených udalostí."
+          />
         )}
       </div>
     </section>

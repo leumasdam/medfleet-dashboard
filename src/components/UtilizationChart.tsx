@@ -11,6 +11,8 @@ import type { UtilizationPoint } from "../types";
 
 interface UtilizationChartProps {
   data: UtilizationPoint[];
+  title?: string;
+  subtitle?: string;
 }
 
 interface TooltipPayload {
@@ -34,7 +36,11 @@ function ChartTooltip({ active, payload }: TooltipPayload) {
   );
 }
 
-export default function UtilizationChart({ data }: UtilizationChartProps) {
+export default function UtilizationChart({
+  data,
+  title = "Vyťaženie fleetu",
+  subtitle = "Posledných 14 dní",
+}: UtilizationChartProps) {
   const avg = Math.round(
     data.reduce((sum, d) => sum + d.utilization, 0) / data.length,
   );
@@ -43,10 +49,8 @@ export default function UtilizationChart({ data }: UtilizationChartProps) {
     <section className="rounded-xl border border-slate-200 bg-white p-4">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-sm font-semibold text-slate-900">
-            Vyťaženie fleetu
-          </h2>
-          <p className="text-xs text-slate-400">Posledných 14 dní</p>
+          <h2 className="text-sm font-semibold text-slate-900">{title}</h2>
+          <p className="text-xs text-slate-400">{subtitle}</p>
         </div>
         <div className="text-right">
           <div className="text-xl font-semibold text-slate-900">{avg}%</div>
