@@ -1,14 +1,15 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { HashRouter } from "react-router-dom";
+import { RouterProvider, createHashRouter } from "react-router-dom";
 import "./index.css";
-import App from "./App.tsx";
+import { routes } from "./App.tsx";
 
-// HashRouter — spoľahlivé smerovanie na GitHub Pages bez 404 pri obnovení.
+// createHashRouter = data router (potrebný pre View Transitions) + hash routing,
+// ktoré spoľahlivo funguje na GitHub Pages bez 404 pri obnovení stránky.
+const router = createHashRouter(routes);
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <HashRouter>
-      <App />
-    </HashRouter>
+    <RouterProvider router={router} />
   </StrictMode>,
 );

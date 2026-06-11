@@ -18,13 +18,15 @@ interface SummaryCardProps {
 
 function SummaryCard({ label, value, icon: Icon, color }: SummaryCardProps) {
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4">
-      <div className={`grid h-10 w-10 place-items-center rounded-lg ${color}`}>
-        <Icon className="h-5 w-5" strokeWidth={2} />
+    <div className="card card-hover flex items-center gap-3 rounded-2xl p-4">
+      <div className={`grid h-11 w-11 place-items-center rounded-xl ${color}`}>
+        <Icon className="h-5 w-5" strokeWidth={2.2} />
       </div>
       <div>
-        <div className="text-xl font-semibold text-slate-900">{value}</div>
-        <div className="text-xs text-slate-500">{label}</div>
+        <div className="tnum text-2xl font-extrabold tracking-tight text-petrol-950">
+          {value}
+        </div>
+        <div className="text-xs font-medium text-slate-500">{label}</div>
       </div>
     </div>
   );
@@ -48,31 +50,31 @@ export default function DevicesPage() {
           label="Zariadení celkom"
           value={devices.length}
           icon={MonitorSmartphone}
-          color="bg-slate-100 text-slate-600"
+          color="bg-petrol-50 text-petrol-600"
         />
         <SummaryCard
           label="V prevádzke"
           value={count("operational") + count("in-use")}
           icon={CheckCircle2}
-          color="bg-emerald-50 text-emerald-600"
+          color="bg-success-50 text-success-600"
         />
         <SummaryCard
           label="V servise"
           value={count("maintenance")}
           icon={Wrench}
-          color="bg-amber-50 text-amber-600"
+          color="bg-accent-50 text-accent-600"
         />
         <SummaryCard
           label="Mimo prevádzky"
           value={count("offline")}
           icon={CircleSlash}
-          color="bg-rose-50 text-rose-600"
+          color="bg-danger-50 text-danger-600"
         />
       </div>
 
       <DeviceTable devices={devices} showSearch />
 
-      <p className="text-xs text-slate-400">
+      <p className="text-xs text-slate-500">
         Klikni na zariadenie pre detail — históriu vyťaženia, servisné záznamy
         a súvisiace alerty.
       </p>

@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import {
   Activity,
   CalendarCheck2,
@@ -14,8 +14,10 @@ import UtilizationChart from "../components/UtilizationChart";
 import ModalityChart from "../components/ModalityChart";
 import { modalityStats, utilizationTrend } from "../data";
 import { filterBySite, useStore } from "../store";
+import { setNavDirection } from "../lib/viewTransition";
 
 export default function OverviewPage() {
+  const { pathname } = useLocation();
   const site = useStore((s) => s.selectedSite);
   const allDevices = useStore((s) => s.devices);
   const allAlerts = useStore((s) => s.alerts);
@@ -63,7 +65,7 @@ export default function OverviewPage() {
           unit={`/ ${kpis.total}`}
           hint="dostupné teraz"
           icon={ServerCog}
-          accent="text-teal-600"
+          accent="bg-petrol-50 text-petrol-600"
           trend={2}
           trendLabel=" vs. včera"
         />
@@ -72,7 +74,7 @@ export default function OverviewPage() {
           value={`${kpis.examsToday}`}
           hint="naprieč fleetom"
           icon={Stethoscope}
-          accent="text-indigo-600"
+          accent="bg-petrol-50 text-petrol-600"
           trend={6}
           trendLabel=" %"
         />
@@ -82,7 +84,7 @@ export default function OverviewPage() {
           unit="%"
           hint="priemer aktívnych"
           icon={Activity}
-          accent="text-sky-600"
+          accent="bg-petrol-50 text-petrol-600"
           trend={5}
           trendLabel=" %"
         />
@@ -91,7 +93,7 @@ export default function OverviewPage() {
           value={`${activeAlerts.length}`}
           hint={`${criticalCount} kritické`}
           icon={TriangleAlert}
-          accent="text-rose-600"
+          accent="bg-accent-50 text-accent-600"
           trend={1}
           trendLabel=" nové"
           invertTrend
@@ -111,7 +113,9 @@ export default function OverviewPage() {
           <div className="text-right">
             <Link
               to="/devices"
-              className="text-xs font-medium text-teal-600 hover:text-teal-700"
+              viewTransition
+              onClick={() => setNavDirection(pathname, "/devices")}
+              className="text-xs font-bold text-petrol-600 hover:text-petrol-700"
             >
               Zobraziť všetky zariadenia →
             </Link>
@@ -120,9 +124,9 @@ export default function OverviewPage() {
         <AlertsPanel alerts={activeAlerts} />
       </div>
 
-      <div className="flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-2.5">
-        <CalendarCheck2 className="h-4 w-4 shrink-0 text-amber-600" />
-        <p className="text-xs text-amber-800">
+      <div className="flex items-center gap-2.5 rounded-2xl border border-petrol-100 bg-petrol-50/70 px-4 py-2.5">
+        <CalendarCheck2 className="h-4 w-4 shrink-0 text-petrol-600" />
+        <p className="text-xs font-medium text-petrol-800">
           MedFleet — koncepčný prototyp dashboardu s ukážkovými dátami. Nejde
           o produkt Siemens Healthineers.
         </p>

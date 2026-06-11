@@ -25,8 +25,8 @@ const technicians = [
 ];
 
 const inputClass =
-  "w-full rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-700 focus:border-teal-500 focus:outline-none focus:ring-2 focus:ring-teal-100";
-const labelClass = "mb-1 block text-xs font-medium text-slate-500";
+  "w-full rounded-xl border border-mist-200 bg-white px-3 py-2 text-sm text-petrol-950 focus:border-petrol-300 focus:outline-none focus:ring-2 focus:ring-petrol-500/25";
+const labelClass = "mb-1 block text-xs font-semibold text-slate-500";
 
 // Formulár na naplánovanie servisu — zdieľaný detailom zariadenia aj Údržbou.
 export default function ScheduleMaintenanceModal({
@@ -65,7 +65,7 @@ export default function ScheduleMaintenanceModal({
         <div>
           <label className={labelClass}>Zariadenie</label>
           {preset ? (
-            <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-700">
+            <div className="rounded-xl border border-mist-200 bg-mist-50 px-3 py-2 text-sm font-medium text-petrol-900">
               {preset.name} · {preset.id}
             </div>
           ) : (
@@ -138,7 +138,7 @@ export default function ScheduleMaintenanceModal({
         </div>
 
         {date <= today && (
-          <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-700">
+          <p className="rounded-xl bg-accent-50 px-3 py-2 text-xs font-medium text-accent-700">
             Servis s dnešným dátumom prepne zariadenie rovno do stavu „Servis".
           </p>
         )}
@@ -147,13 +147,13 @@ export default function ScheduleMaintenanceModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-slate-200 px-3.5 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"
+            className="rounded-full border border-mist-200 bg-white px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-mist-50"
           >
             Zrušiť
           </button>
           <button
             type="submit"
-            className="rounded-lg bg-teal-600 px-3.5 py-2 text-sm font-semibold text-white hover:bg-teal-700"
+            className="rounded-full bg-petrol-500 px-4 py-2 text-sm font-bold text-white shadow-[0_10px_24px_-10px_rgba(0,153,153,0.8)] hover:bg-petrol-600"
           >
             Naplánovať
           </button>

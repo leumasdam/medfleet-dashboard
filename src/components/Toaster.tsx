@@ -8,11 +8,19 @@ const kindMeta: Record<
 > = {
   success: {
     icon: CheckCircle2,
-    ring: "border-emerald-200",
-    iconColor: "text-emerald-600",
+    ring: "border-success-600/30",
+    iconColor: "text-success-600",
   },
-  info: { icon: Info, ring: "border-sky-200", iconColor: "text-sky-600" },
-  error: { icon: XCircle, ring: "border-rose-200", iconColor: "text-rose-600" },
+  info: {
+    icon: Info,
+    ring: "border-petrol-300",
+    iconColor: "text-petrol-500",
+  },
+  error: {
+    icon: XCircle,
+    ring: "border-danger-600/30",
+    iconColor: "text-danger-600",
+  },
 };
 
 // Toast notifikácie — feedback po akciách (kvitovanie alertu, plánovanie...).
@@ -28,16 +36,18 @@ export default function Toaster() {
         return (
           <div
             key={t.id}
-            className={`pointer-events-auto flex items-start gap-3 rounded-xl border bg-white px-3.5 py-3 shadow-lg ${meta.ring}`}
+            className={`pointer-events-auto flex items-start gap-3 rounded-2xl border bg-white px-3.5 py-3 shadow-[0_20px_48px_-20px_rgba(10,40,44,0.4)] ${meta.ring}`}
           >
             <Icon
               className={`mt-0.5 h-5 w-5 shrink-0 ${meta.iconColor}`}
               strokeWidth={2.2}
             />
-            <p className="flex-1 text-sm text-slate-700">{t.message}</p>
+            <p className="flex-1 text-sm font-medium text-petrol-950">
+              {t.message}
+            </p>
             <button
               onClick={() => dismiss(t.id)}
-              className="text-slate-400 hover:text-slate-600"
+              className="text-slate-400 hover:text-petrol-800"
               aria-label="Zavrieť"
             >
               <X className="h-4 w-4" />

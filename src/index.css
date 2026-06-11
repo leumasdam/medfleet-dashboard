@@ -1,8 +1,53 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
-    sans-serif;
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+
+  /* ── MedFleet design tokens — Siemens Healthineers inšpirovaná paleta ──
+     Petrol je primárna značková farba (akcie, navigácia, dáta),
+     oranžová je vyhradená pre upozornenia a kritické stavy. */
+
+  /* Petrol škála */
+  --color-petrol-50: #e9f5f5;
+  --color-petrol-100: #d4ecec;
+  --color-petrol-200: #a8d9d9;
+  --color-petrol-300: #6cc0c0;
+  --color-petrol-400: #2baaaa;
+  --color-petrol-500: #009999;
+  --color-petrol-600: #007a7a;
+  --color-petrol-700: #0b6363;
+  --color-petrol-800: #0e4d50;
+  --color-petrol-900: #0f3a3f;
+  --color-petrol-950: #0a282c;
+  --color-petrol: #009999;
+
+  /* Healthineers oranžová — len varovania / kritické zvýraznenie */
+  --color-accent-50: #fdf0e5;
+  --color-accent-100: #fbdfc8;
+  --color-accent-600: #d45a00;
+  --color-accent-700: #b14e04;
+  --color-accent: #ec6602;
+
+  /* Sémantika — pokojná petrolejová zelená + tlmená klinická červená */
+  --color-success-50: #e7f4ef;
+  --color-success-600: #0e8a66;
+  --color-success-700: #0b7055;
+  --color-success: #0e8a66;
+  --color-danger-50: #fbeceb;
+  --color-danger-100: #f6d8d6;
+  --color-danger-600: #c93c34;
+  --color-danger-700: #a8322b;
+  --color-danger: #c93c34;
+
+  /* Neutrály s petrolejovým nádychom */
+  --color-canvas: #f3f7f7;
+  --color-ink: #112e33;
+  --color-mist-50: #f7fafa;
+  --color-mist-100: #eef4f4;
+  --color-mist-200: #e1ebeb;
+  --color-mist-300: #cddddd;
+  --color-mist: #e1ebeb;
 }
 
 html,
@@ -13,15 +58,140 @@ body,
 
 body {
   margin: 0;
-  background-color: #f1f5f9;
-  color: #0f172a;
+  color: #3c5256;
+  background-color: var(--color-canvas);
+  /* Jemný petrolejový horizont hore — kotví hlavičku do značky. */
+  background-image: linear-gradient(180deg, #e8f1f1 0%, #f3f7f7 320px);
+  background-repeat: no-repeat;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Slim, unobtrusive scrollbars for dashboard panels */
+/* KPI čísla a tabuľkové hodnoty sedia pod sebou. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Card systém — biele karty na svetlom petrolejovom plátne ──────────── */
+.card {
+  background: #ffffff;
+  border: 1px solid var(--color-mist-200);
+  box-shadow:
+    0 1px 2px rgba(15, 58, 63, 0.04),
+    0 16px 40px -28px rgba(15, 58, 63, 0.28);
+}
+
+/* Karta, ktorá reaguje na hover (KPI, riadky-karty). */
+.card-hover {
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+.card-hover:hover {
+  border-color: var(--color-mist-300);
+  box-shadow:
+    0 1px 2px rgba(15, 58, 63, 0.05),
+    0 24px 48px -28px rgba(15, 58, 63, 0.38);
+  transform: translateY(-1px);
+}
+
+/* Hlbší petrolejový sidebar — medical-professional kotva celej aplikácie. */
+.sidebar {
+  background:
+    radial-gradient(
+      140% 60% at 100% 0%,
+      rgba(0, 153, 153, 0.22),
+      transparent 55%
+    ),
+    linear-gradient(180deg, #11484d 0%, #0f3a3f 52%, #0b2d31 100%);
+}
+
+/* Horná lišta obsahu — polopriehľadná, drží kontext pri scrolle. */
+.topbar {
+  background: rgba(247, 250, 250, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-mist-200);
+}
+
+/* Slim, nevtieravé scrollbary pre panely */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #cbd5e1 transparent;
+  scrollbar-color: rgba(15, 58, 63, 0.25) transparent;
+}
+
+/* ── View Transitions API ──────────────────────────────────────────────────
+   Ozdoba navrch: v Chrome/Edge plynulé prechody, vo Firefoxe sa stránka
+   len prepne (web ostáva plne funkčný). Pri prefers-reduced-motion vypnuté. */
+
+/* Sidebar a topbar sa pri prechode nehýbu — majú vlastné snapshoty. */
+.vt-nav {
+  view-transition-name: nav;
+}
+.vt-topbar {
+  view-transition-name: topbar;
+}
+/* Obsah stránky je to, čo sliduje / prelína sa. */
+.vt-page {
+  view-transition-name: page;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(page) {
+    animation-duration: 0.38s;
+  }
+
+  /* Default (napr. otvorenie detailu): jemný cross-fade obsahu. */
+  ::view-transition-old(page),
+  ::view-transition-new(page) {
+    animation-duration: 0.38s;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Smerový slide medzi súrodencami v navigácii. */
+  html[data-nav-dir="forward"]::view-transition-old(page) {
+    animation: vt-out-left 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  html[data-nav-dir="forward"]::view-transition-new(page) {
+    animation: vt-in-right 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  html[data-nav-dir="back"]::view-transition-old(page) {
+    animation: vt-out-right 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  html[data-nav-dir="back"]::view-transition-new(page) {
+    animation: vt-in-left 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+
+  /* Shared element morph (badge zariadenia -> detail) dostane plynulejšiu krivku. */
+  ::view-transition-group(device-hero) {
+    animation-duration: 0.45s;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+  }
+}
+
+@keyframes vt-out-left {
+  to {
+    transform: translateX(-3%);
+    opacity: 0;
+  }
+}
+@keyframes vt-in-right {
+  from {
+    transform: translateX(4%);
+    opacity: 0;
+  }
+}
+@keyframes vt-out-right {
+  to {
+    transform: translateX(3%);
+    opacity: 0;
+  }
+}
+@keyframes vt-in-left {
+  from {
+    transform: translateX(-4%);
+    opacity: 0;
+  }
 }

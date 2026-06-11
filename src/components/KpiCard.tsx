@@ -7,7 +7,7 @@ export interface KpiCardProps {
   unit?: string;
   hint: string;
   icon: LucideIcon;
-  accent: string; // tailwind text-* trieda pre ikonu
+  accent: string; // tailwind text-* + bg-* triedy pre ikonový chip
   // Trend: kladný = lepšie. Ak je trend o stave (napr. alerty), môže byť
   // "good" prevrátený cez invertTrend.
   trend?: number;
@@ -31,24 +31,35 @@ export default function KpiCard({
   const good = invertTrend ? !up : up;
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4">
-      <div className="flex items-start justify-between">
-        <span className="text-sm text-slate-500">{label}</span>
-        <Icon className={`h-[18px] w-[18px] ${accent}`} strokeWidth={2} />
+    <div className="card card-hover rounded-2xl p-4 lg:p-5">
+      <div className="flex items-start justify-between gap-2">
+        <span className="text-sm font-medium text-slate-500">{label}</span>
+        {/* Ikonový chip — farba prichádza zo stránky (petrol / orange). */}
+        <span
+          className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${accent}`}
+        >
+          <Icon className="h-[19px] w-[19px]" strokeWidth={2.2} />
+        </span>
       </div>
 
-      <div className="mt-3 flex items-baseline gap-1">
-        <span className="text-2xl font-semibold tracking-tight text-slate-900">
+      <div className="mt-3 flex items-baseline gap-1.5">
+        <span className="tnum text-4xl font-extrabold tracking-tight text-petrol-950">
           {value}
         </span>
-        {unit && <span className="text-sm text-slate-400">{unit}</span>}
+        {unit && (
+          <span className="tnum text-base font-semibold text-slate-400">
+            {unit}
+          </span>
+        )}
       </div>
 
-      <div className="mt-2 flex items-center gap-2">
+      <div className="mt-2.5 flex items-center gap-2">
         {hasTrend && (
           <span
-            className={`inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-xs font-semibold ${
-              good ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700"
+            className={`tnum inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 text-xs font-bold ${
+              good
+                ? "bg-success-50 text-success-700"
+                : "bg-danger-50 text-danger-700"
             }`}
           >
             {up ? (
@@ -60,7 +71,7 @@ export default function KpiCard({
             {trendLabel}
           </span>
         )}
-        <span className="text-xs text-slate-400">{hint}</span>
+        <span className="text-xs text-slate-500">{hint}</span>
       </div>
     </div>
   );

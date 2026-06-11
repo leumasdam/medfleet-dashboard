@@ -19,9 +19,9 @@ type Period = 7 | 14;
 
 function KpiTile({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4">
-      <div className="text-xs text-slate-500">{label}</div>
-      <div className="mt-1 text-2xl font-semibold tracking-tight text-slate-900">
+    <div className="card card-hover rounded-2xl p-4 lg:p-5">
+      <div className="text-xs font-medium text-slate-500">{label}</div>
+      <div className="tnum mt-1.5 text-3xl font-extrabold tracking-tight text-petrol-950">
         {value}
       </div>
     </div>
@@ -79,15 +79,15 @@ export default function ReportsPage() {
     <div className="space-y-4">
       {/* Výber obdobia + export */}
       <div className="flex flex-wrap items-center gap-3">
-        <div className="flex rounded-lg bg-slate-100 p-0.5">
+        <div className="flex rounded-full border border-mist-200 bg-mist-100 p-0.5">
           {([7, 14] as Period[]).map((p) => (
             <button
               key={p}
               onClick={() => setPeriod(p)}
-              className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+              className={`tnum rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                 period === p
-                  ? "bg-white text-slate-900 shadow-sm"
-                  : "text-slate-500"
+                  ? "bg-white text-petrol-900 shadow-sm"
+                  : "text-slate-500 hover:text-petrol-900"
               }`}
             >
               Posledných {p} dní
@@ -101,7 +101,7 @@ export default function ReportsPage() {
               "Report sa generuje — v plnej verzii by sa stiahol ako PDF.",
             )
           }
-          className="ml-auto inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"
+          className="ml-auto inline-flex items-center gap-1.5 rounded-full bg-petrol-500 px-4 py-2 text-sm font-bold text-white shadow-[0_10px_24px_-10px_rgba(0,153,153,0.8)] hover:bg-petrol-600"
         >
           <Download className="h-4 w-4" />
           Exportovať report
@@ -138,59 +138,62 @@ export default function ReportsPage() {
                 layout="vertical"
                 margin={{ top: 4, right: 12, bottom: 0, left: 8 }}
               >
-                <CartesianGrid stroke="#f1f5f9" horizontal={false} />
+                <CartesianGrid stroke="#e7efef" horizontal={false} />
                 <XAxis
                   type="number"
-                  tick={{ fontSize: 11, fill: "#94a3b8" }}
+                  tick={{ fontSize: 11, fill: "#7d9699" }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <YAxis
                   type="category"
                   dataKey="name"
-                  tick={{ fontSize: 11, fill: "#64748b" }}
+                  tick={{ fontSize: 11, fill: "#5d7a7d" }}
                   axisLine={false}
                   tickLine={false}
                   width={72}
                 />
                 <Tooltip
-                  cursor={{ fill: "#f8fafc" }}
+                  cursor={{ fill: "rgba(0,153,153,0.07)" }}
                   contentStyle={{
                     fontSize: 12,
-                    borderRadius: 8,
-                    border: "1px solid #e2e8f0",
+                    borderRadius: 12,
+                    background: "#ffffff",
+                    color: "#112e33",
+                    border: "1px solid #e1ebeb",
+                    boxShadow: "0 12px 32px -12px rgba(15,58,63,0.35)",
                   }}
                 />
-                <Bar dataKey="exams" fill="#0d9488" radius={[0, 4, 4, 0]} maxBarSize={26} />
+                <Bar dataKey="exams" fill="#009999" radius={[0, 6, 6, 0]} maxBarSize={26} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </Panel>
 
         {/* Uptime ranking */}
-        <Panel title="Uptime podľa zariadenia" bodyClassName="divide-y divide-slate-50">
+        <Panel title="Uptime podľa zariadenia" bodyClassName="divide-y divide-mist-100">
           {uptimeRanking.map((d) => {
             const tone =
               d.uptime >= 99
-                ? "bg-emerald-500"
+                ? "bg-success-600"
                 : d.uptime >= 97
-                  ? "bg-amber-500"
-                  : "bg-rose-500";
+                  ? "bg-accent"
+                  : "bg-danger-600";
             return (
-              <div key={d.id} className="flex items-center gap-3 px-4 py-2.5">
+              <div key={d.id} className="flex items-center gap-3 px-4 py-2.5 lg:px-5">
                 <div className="w-36 shrink-0">
-                  <div className="truncate text-sm font-medium text-slate-700">
+                  <div className="truncate text-sm font-semibold text-petrol-950">
                     {d.name}
                   </div>
                   <div className="text-[11px] text-slate-400">{d.id}</div>
                 </div>
-                <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
+                <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-mist-100">
                   <div
                     className={`h-full rounded-full ${tone}`}
                     style={{ width: `${d.uptime}%` }}
                   />
                 </div>
-                <span className="w-12 text-right text-sm tabular-nums text-slate-600">
+                <span className="tnum w-12 text-right text-sm font-semibold text-slate-600">
                   {d.uptime.toFixed(1)}%
                 </span>
               </div>

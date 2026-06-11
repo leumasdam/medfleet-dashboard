@@ -15,27 +15,27 @@ export const statusMeta: Record<
 > = {
   operational: {
     label: "Pripravené",
-    dot: "bg-emerald-500",
-    text: "text-emerald-700",
-    bg: "bg-emerald-50",
+    dot: "bg-success-600",
+    text: "text-success-700",
+    bg: "bg-success-50",
   },
   "in-use": {
     label: "Vyšetrenie",
-    dot: "bg-sky-500",
-    text: "text-sky-700",
-    bg: "bg-sky-50",
+    dot: "bg-petrol-500",
+    text: "text-petrol-700",
+    bg: "bg-petrol-50",
   },
   maintenance: {
     label: "Servis",
-    dot: "bg-amber-500",
-    text: "text-amber-700",
-    bg: "bg-amber-50",
+    dot: "bg-accent",
+    text: "text-accent-700",
+    bg: "bg-accent-50",
   },
   offline: {
     label: "Mimo prevádzky",
-    dot: "bg-rose-500",
-    text: "text-rose-700",
-    bg: "bg-rose-50",
+    dot: "bg-danger-600",
+    text: "text-danger-700",
+    bg: "bg-danger-50",
   },
 };
 
@@ -45,21 +45,21 @@ export const severityMeta: Record<
 > = {
   critical: {
     label: "Kritické",
-    text: "text-rose-700",
-    bg: "bg-rose-50",
-    border: "border-rose-200",
+    text: "text-danger-700",
+    bg: "bg-danger-50",
+    border: "border-danger-100",
   },
   warning: {
     label: "Upozornenie",
-    text: "text-amber-700",
-    bg: "bg-amber-50",
-    border: "border-amber-200",
+    text: "text-accent-700",
+    bg: "bg-accent-50",
+    border: "border-accent-100",
   },
   info: {
     label: "Info",
-    text: "text-slate-600",
-    bg: "bg-slate-50",
-    border: "border-slate-200",
+    text: "text-petrol-700",
+    bg: "bg-petrol-50",
+    border: "border-petrol-100",
   },
 };
 
@@ -69,21 +69,21 @@ export const maintenanceStatusMeta: Record<
 > = {
   scheduled: {
     label: "Naplánované",
-    text: "text-slate-600",
-    bg: "bg-slate-100",
-    dot: "bg-slate-400",
+    text: "text-petrol-800",
+    bg: "bg-mist-100",
+    dot: "bg-petrol-300",
   },
   "in-progress": {
     label: "Prebieha",
-    text: "text-amber-700",
-    bg: "bg-amber-50",
-    dot: "bg-amber-500",
+    text: "text-accent-700",
+    bg: "bg-accent-50",
+    dot: "bg-accent",
   },
   completed: {
     label: "Dokončené",
-    text: "text-emerald-700",
-    bg: "bg-emerald-50",
-    dot: "bg-emerald-500",
+    text: "text-success-700",
+    bg: "bg-success-50",
+    dot: "bg-success-600",
   },
 };
 
@@ -104,12 +104,13 @@ export const modalityShort: Record<Modality, string> = {
 };
 
 // Farby modalít — používa ich graf aj odznaky pri zariadeniach.
+// Disciplinovaná kategorická paleta: petrolejová rodina + jedna teplá výnimka.
 export const modalityColor: Record<Modality, string> = {
-  CT: "#0d9488",
-  MRI: "#4f46e5",
-  "X-Ray": "#0ea5e9",
-  Ultrasound: "#d97706",
-  Mammography: "#db2777",
+  CT: "#009999",
+  MRI: "#0f3a3f",
+  "X-Ray": "#4a8d93",
+  Ultrasound: "#ec6602",
+  Mammography: "#9d4a72",
 };
 
 export function formatAgo(minutes: number): string {

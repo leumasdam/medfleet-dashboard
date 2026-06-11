@@ -27,9 +27,11 @@ import ScheduleMaintenanceModal from "../components/ScheduleMaintenanceModal";
 
 function StatTile({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-3.5">
-      <div className="text-xs text-slate-500">{label}</div>
-      <div className="mt-1 text-lg font-semibold text-slate-900">{value}</div>
+    <div className="card rounded-2xl p-3.5">
+      <div className="text-xs font-medium text-slate-500">{label}</div>
+      <div className="tnum mt-1 text-2xl font-extrabold tracking-tight text-petrol-950">
+        {value}
+      </div>
     </div>
   );
 }
@@ -55,11 +57,12 @@ export default function DeviceDetailPage() {
 
   if (!device) {
     return (
-      <div className="rounded-xl border border-slate-200 bg-white p-10 text-center">
+      <div className="card rounded-2xl p-10 text-center">
         <p className="text-sm text-slate-600">Zariadenie sa nenašlo.</p>
         <Link
           to="/devices"
-          className="mt-2 inline-block text-sm font-medium text-teal-600 hover:text-teal-700"
+          viewTransition
+          className="mt-2 inline-block text-sm font-bold text-petrol-600 hover:text-petrol-700"
         >
           ← Späť na zariadenia
         </Link>
@@ -77,24 +80,28 @@ export default function DeviceDetailPage() {
     <div className="space-y-4">
       <Link
         to="/devices"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 hover:text-slate-700"
+        viewTransition
+        className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-petrol-700"
       >
         <ArrowLeft className="h-4 w-4" />
         Späť na zariadenia
       </Link>
 
       {/* Záhlavie zariadenia */}
-      <div className="flex flex-wrap items-start gap-4 rounded-xl border border-slate-200 bg-white p-5">
+      <div className="card flex flex-wrap items-start gap-4 rounded-2xl p-5">
         <div
           className="grid h-14 w-16 shrink-0 place-items-center rounded-xl text-sm font-bold text-white"
-          style={{ backgroundColor: modalityColor[device.modality] }}
+          style={{
+            backgroundColor: modalityColor[device.modality],
+            viewTransitionName: "device-hero",
+          }}
           title={device.modality}
         >
           {modalityShort[device.modality]}
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h2 className="text-lg font-semibold text-slate-900">
+            <h2 className="text-lg font-bold tracking-tight text-petrol-950">
               {device.name}
             </h2>
             <StatusPill status={device.status} />
@@ -108,7 +115,7 @@ export default function DeviceDetailPage() {
           {activeJob && (
             <button
               onClick={() => completeMaintenance(activeJob.id)}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
+              className="inline-flex items-center gap-1.5 rounded-full bg-success-600 px-3.5 py-2 text-sm font-bold text-white hover:bg-success-700"
             >
               <CheckCheck className="h-4 w-4" />
               Dokončiť servis
@@ -116,7 +123,7 @@ export default function DeviceDetailPage() {
           )}
           <button
             onClick={() => setModalOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-teal-600 px-3.5 py-2 text-sm font-semibold text-white hover:bg-teal-700"
+            className="inline-flex items-center gap-1.5 rounded-full bg-petrol-500 px-4 py-2 text-sm font-bold text-white shadow-[0_10px_24px_-10px_rgba(0,153,153,0.8)] hover:bg-petrol-600"
           >
             <CalendarPlus className="h-4 w-4" />
             Naplánovať servis
@@ -145,16 +152,16 @@ export default function DeviceDetailPage() {
         <Panel
           title="Servisná história"
           count={services.length}
-          bodyClassName="divide-y divide-slate-50"
+          bodyClassName="divide-y divide-mist-100"
         >
           {services.map((rec) => (
-            <div key={rec.id} className="flex gap-3 px-4 py-3">
-              <div className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-slate-100 text-slate-500">
+            <div key={rec.id} className="flex gap-3 px-4 py-3 lg:px-5">
+              <div className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-petrol-50 text-petrol-600">
                 <Wrench className="h-3.5 w-3.5" />
               </div>
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-medium text-slate-800">
+                  <span className="text-sm font-semibold text-petrol-950">
                     {serviceTypeLabel[rec.type]}
                   </span>
                   <span className="text-[11px] text-slate-400">
@@ -175,15 +182,15 @@ export default function DeviceDetailPage() {
           <Panel
             title="Súvisiace alerty"
             count={deviceAlerts.length}
-            bodyClassName="divide-y divide-slate-50"
+            bodyClassName="divide-y divide-mist-100"
           >
             {deviceAlerts.map((a) => {
               const meta = severityMeta[a.severity];
               return (
-                <div key={a.id} className="px-4 py-3">
+                <div key={a.id} className="px-4 py-3 lg:px-5">
                   <div className="flex items-center gap-2">
                     <span
-                      className={`rounded-md px-1.5 py-0.5 text-[11px] font-semibold ${meta.bg} ${meta.text}`}
+                      className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${meta.bg} ${meta.text}`}
                     >
                       {meta.label}
                     </span>
@@ -191,12 +198,12 @@ export default function DeviceDetailPage() {
                       {formatAgo(a.minutesAgo)}
                     </span>
                     {a.status === "resolved" && (
-                      <span className="ml-auto text-[11px] font-medium text-emerald-600">
+                      <span className="ml-auto text-[11px] font-semibold text-success-600">
                         Vyriešené
                       </span>
                     )}
                   </div>
-                  <p className="mt-1 text-xs text-slate-600">{a.message}</p>
+                  <p className="mt-1 text-xs text-slate-500">{a.message}</p>
                 </div>
               );
             })}
@@ -212,15 +219,15 @@ export default function DeviceDetailPage() {
           <Panel
             title="Nadchádzajúca údržba"
             count={deviceJobs.length}
-            bodyClassName="divide-y divide-slate-50"
+            bodyClassName="divide-y divide-mist-100"
           >
             {deviceJobs.map((m) => {
               const sm = maintenanceStatusMeta[m.status];
               return (
-                <div key={m.id} className="flex items-center gap-3 px-4 py-3">
+                <div key={m.id} className="flex items-center gap-3 px-4 py-3 lg:px-5">
                   <span className={`h-2 w-2 rounded-full ${sm.dot}`} />
                   <div className="min-w-0 flex-1">
-                    <div className="text-sm font-medium text-slate-800">
+                    <div className="text-sm font-semibold text-petrol-950">
                       {serviceTypeLabel[m.type]}
                     </div>
                     <div className="text-[11px] text-slate-400">
@@ -228,7 +235,7 @@ export default function DeviceDetailPage() {
                     </div>
                   </div>
                   <span
-                    className={`rounded-md px-1.5 py-0.5 text-[11px] font-medium ${sm.bg} ${sm.text}`}
+                    className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${sm.bg} ${sm.text}`}
                   >
                     {sm.label}
                   </span>

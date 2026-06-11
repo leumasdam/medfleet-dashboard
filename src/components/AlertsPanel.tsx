@@ -23,30 +23,31 @@ export default function AlertsPanel({ alerts, limit = 5 }: AlertsPanelProps) {
   const criticalCount = alerts.filter((a) => a.severity === "critical").length;
 
   return (
-    <section className="flex h-full flex-col rounded-xl border border-slate-200 bg-white">
-      <div className="flex items-center gap-2 border-b border-slate-100 px-4 py-3">
-        <h2 className="text-sm font-semibold text-slate-900">Aktívne alerty</h2>
+    <section className="card flex h-full flex-col overflow-hidden rounded-2xl">
+      <div className="flex items-center gap-2 border-b border-mist-100 px-4 py-3 lg:px-5">
+        <h2 className="text-sm font-bold text-petrol-950">Aktívne alerty</h2>
         {criticalCount > 0 && (
-          <span className="rounded-md bg-rose-50 px-1.5 py-0.5 text-xs font-semibold text-rose-700">
+          <span className="tnum rounded-full bg-danger-50 px-2 py-0.5 text-xs font-bold text-danger-700">
             {criticalCount} kritické
           </span>
         )}
         <Link
           to="/alerts"
-          className="ml-auto text-xs font-medium text-teal-600 hover:text-teal-700"
+          viewTransition
+          className="ml-auto text-xs font-bold text-petrol-600 hover:text-petrol-700"
         >
           Všetky
         </Link>
       </div>
 
-      <div className="flex flex-1 flex-col divide-y divide-slate-50">
+      <div className="flex flex-1 flex-col divide-y divide-mist-100">
         {shown.map((a) => {
           const meta = severityMeta[a.severity];
           const Icon = severityIcon[a.severity];
           return (
-            <div key={a.id} className="group flex gap-3 px-4 py-3">
+            <div key={a.id} className="group flex gap-3 px-4 py-3 lg:px-5">
               <div
-                className={`mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg border ${meta.bg} ${meta.border}`}
+                className={`mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-xl border ${meta.bg} ${meta.border}`}
               >
                 <Icon className={`h-4 w-4 ${meta.text}`} strokeWidth={2.2} />
               </div>
@@ -54,7 +55,8 @@ export default function AlertsPanel({ alerts, limit = 5 }: AlertsPanelProps) {
                 <div className="flex items-center gap-2">
                   <Link
                     to={`/devices/${a.deviceId}`}
-                    className="truncate text-sm font-medium text-slate-800 hover:text-teal-700"
+                    viewTransition
+                    className="truncate text-sm font-semibold text-petrol-950 hover:text-petrol-600"
                   >
                     {a.deviceName}
                   </Link>
@@ -69,7 +71,7 @@ export default function AlertsPanel({ alerts, limit = 5 }: AlertsPanelProps) {
                   <span className="text-[11px] text-slate-400">{a.site}</span>
                   <button
                     onClick={() => acknowledge(a.id)}
-                    className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-1.5 py-0.5 text-[11px] font-medium text-slate-600 hover:bg-emerald-50 hover:text-emerald-700"
+                    className="inline-flex items-center gap-1 rounded-md bg-mist-100 px-1.5 py-0.5 text-[11px] font-semibold text-slate-500 hover:bg-success-50 hover:text-success-700"
                   >
                     <Check className="h-3 w-3" />
                     Vyriešiť

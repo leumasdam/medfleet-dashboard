@@ -12,7 +12,7 @@ export default function StatusPill({ status, size = "md" }: StatusPillProps) {
   const pad = size === "sm" ? "px-2 py-0.5 text-[11px]" : "px-2.5 py-1 text-xs";
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full font-medium ${pad} ${s.bg} ${s.text}`}
+      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full font-semibold ${pad} ${s.bg} ${s.text}`}
     >
       <span className={`h-1.5 w-1.5 rounded-full ${s.dot}`} />
       {s.label}

@@ -24,13 +24,13 @@ function ChartTooltip({ active, payload }: TooltipPayload) {
   if (!active || !payload?.length) return null;
   const p = payload[0].payload;
   return (
-    <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs shadow-sm">
-      <div className="font-semibold text-slate-700">{p.date}</div>
-      <div className="mt-1 text-teal-600">
-        Vyťaženie: <span className="font-semibold">{p.utilization}%</span>
+    <div className="rounded-xl border border-mist-200 bg-white px-3 py-2 text-xs shadow-[0_12px_32px_-12px_rgba(15,58,63,0.35)]">
+      <div className="font-bold text-petrol-950">{p.date}</div>
+      <div className="tnum mt-1 text-petrol-600">
+        Vyťaženie: <span className="font-bold">{p.utilization}%</span>
       </div>
-      <div className="text-slate-500">
-        Vyšetrenia: <span className="font-semibold">{p.exams}</span>
+      <div className="tnum text-slate-500">
+        Vyšetrenia: <span className="font-bold">{p.exams}</span>
       </div>
     </div>
   );
@@ -46,15 +46,17 @@ export default function UtilizationChart({
   );
 
   return (
-    <section className="rounded-xl border border-slate-200 bg-white p-4">
+    <section className="card rounded-2xl p-4 lg:p-5">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-sm font-semibold text-slate-900">{title}</h2>
-          <p className="text-xs text-slate-400">{subtitle}</p>
+          <h2 className="text-sm font-bold text-petrol-950">{title}</h2>
+          <p className="text-xs text-slate-500">{subtitle}</p>
         </div>
         <div className="text-right">
-          <div className="text-xl font-semibold text-slate-900">{avg}%</div>
-          <div className="text-xs text-slate-400">priemer</div>
+          <div className="tnum text-2xl font-extrabold tracking-tight text-petrol-600">
+            {avg}%
+          </div>
+          <div className="text-xs text-slate-500">priemer</div>
         </div>
       </div>
 
@@ -63,20 +65,20 @@ export default function UtilizationChart({
           <AreaChart data={data} margin={{ top: 6, right: 6, bottom: 0, left: -22 }}>
             <defs>
               <linearGradient id="utilFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#0d9488" stopOpacity={0.28} />
-                <stop offset="100%" stopColor="#0d9488" stopOpacity={0} />
+                <stop offset="0%" stopColor="#009999" stopOpacity={0.22} />
+                <stop offset="100%" stopColor="#009999" stopOpacity={0} />
               </linearGradient>
             </defs>
-            <CartesianGrid stroke="#f1f5f9" vertical={false} />
+            <CartesianGrid stroke="#e7efef" vertical={false} />
             <XAxis
               dataKey="date"
-              tick={{ fontSize: 11, fill: "#94a3b8" }}
+              tick={{ fontSize: 11, fill: "#7d9699" }}
               tickLine={false}
-              axisLine={{ stroke: "#e2e8f0" }}
+              axisLine={{ stroke: "#dce8e8" }}
               interval="preserveStartEnd"
             />
             <YAxis
-              tick={{ fontSize: 11, fill: "#94a3b8" }}
+              tick={{ fontSize: 11, fill: "#7d9699" }}
               tickLine={false}
               axisLine={false}
               domain={[0, 100]}
@@ -84,16 +86,16 @@ export default function UtilizationChart({
             />
             <Tooltip
               content={<ChartTooltip />}
-              cursor={{ stroke: "#cbd5e1", strokeDasharray: 4 }}
+              cursor={{ stroke: "#a8d9d9", strokeDasharray: 4 }}
             />
             <Area
               type="monotone"
               dataKey="utilization"
-              stroke="#0d9488"
+              stroke="#009999"
               strokeWidth={2.4}
               fill="url(#utilFill)"
               dot={false}
-              activeDot={{ r: 4, fill: "#0d9488" }}
+              activeDot={{ r: 4, fill: "#009999", stroke: "#ffffff", strokeWidth: 2 }}
             />
           </AreaChart>
         </ResponsiveContainer>

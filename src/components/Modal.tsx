@@ -23,15 +23,15 @@ export default function Modal({ open, title, onClose, children }: ModalProps) {
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center p-4 sm:items-center">
       <div
-        className="absolute inset-0 bg-slate-900/45"
+        className="absolute inset-0 bg-petrol-950/45 backdrop-blur-sm"
         onClick={onClose}
       />
-      <div className="relative w-full max-w-md rounded-2xl bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b border-slate-100 px-5 py-3.5">
-          <h2 className="text-sm font-semibold text-slate-900">{title}</h2>
+      <div className="relative w-full max-w-md rounded-2xl bg-white shadow-[0_32px_80px_-24px_rgba(10,40,44,0.5)]">
+        <div className="flex items-center justify-between border-b border-mist-100 px-5 py-3.5">
+          <h2 className="text-sm font-bold text-petrol-950">{title}</h2>
           <button
             onClick={onClose}
-            className="grid h-8 w-8 place-items-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+            className="grid h-8 w-8 place-items-center rounded-full text-slate-400 hover:bg-petrol-50 hover:text-petrol-700"
             aria-label="Zavrieť"
           >
             <X className="h-[18px] w-[18px]" />
